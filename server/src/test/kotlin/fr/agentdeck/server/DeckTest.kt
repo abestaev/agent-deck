@@ -83,6 +83,14 @@ class DeckTest {
         assertNull(folders.folderOf("$root-autre"))
     }
 
+    @Test fun `les dossiers sont imbriques et connaissent leur depot GitHub`() {
+        File(root, "boutique/site/.git/config").writeText("[remote \"origin\"]\n\turl = git@github.com:moi/site.git\n")
+        File(root, "vide").mkdirs()
+        val tree = folders.tree(setOf("", "notes"))
+        assertEquals(listOf("boutique", "boutique/site", "notes"), tree.map { it.path })
+        assertEquals("moi/site", tree[1].githubRepo)
+    }
+
     @Test fun `l'API exige le code d'acces`() = testApplication {
         val s = store()
         application { deckModule(s, folders, "racine", "bon-code-d-acces") }

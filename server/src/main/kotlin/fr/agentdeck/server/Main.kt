@@ -75,7 +75,8 @@ fun Application.deckModule(
         authenticate {
             get(ApiPaths.DECK) {
                 val now = clock()
-                call.respond(DeckSnapshot(now, rootName, emptyList(), store.agents(now)))
+                val agents = store.agents(now)
+                call.respond(DeckSnapshot(now, rootName, folders.tree(agents.map { it.folder }.toSet()), agents))
             }
             post(ApiPaths.EVENTS) {
                 store.apply(call.receive<HookEvent>())
