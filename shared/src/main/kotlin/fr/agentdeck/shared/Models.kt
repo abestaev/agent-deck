@@ -45,7 +45,10 @@ data class HookEvent(
     val event: String,
     val at: Long,
     val cwd: String,
+
     val title: String? = null,
+
+    val prompt: String? = null,
     val url: String? = null,
     val pid: Long? = null,
     val isSubagent: Boolean = false,

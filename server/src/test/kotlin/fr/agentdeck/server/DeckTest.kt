@@ -49,6 +49,18 @@ class DeckTest {
         assertEquals(15_000, s.one().elapsedMs(0))
     }
 
+    @Test fun `l'autorisation donnee a un sous-agent relance le minuteur`() {
+        val s = store()
+        s.apply(ev("UserPromptSubmit", 0)); s.apply(ev("WaitingPermission", 10))
+        s.apply(ev("PostToolUse", 20, sub = true)); assertEquals(WORKING, s.one().state)
+    }
+
+    @Test fun `sans nom, le titre est celui du premier prompt`() {
+        val s = store(); val e = ev("UserPromptSubmit", 0).copy(title = null)
+        s.apply(e.copy(prompt = "Un")); s.apply(e.copy(prompt = "Deux", at = 1)); assertEquals("Un", s.one().title)
+        s.apply(e.copy(title = "Nom", at = 2)); assertEquals("Nom", s.one().title)
+    }
+
     @Test fun `un evenement en retard ne reveille pas une session finie`() {
         val s = store()
         s.apply(ev("UserPromptSubmit", 0)); s.apply(ev("Stop", 100)); s.apply(ev("PostToolUse", 90))
