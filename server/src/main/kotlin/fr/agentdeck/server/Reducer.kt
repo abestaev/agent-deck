@@ -18,7 +18,7 @@ data class Tracked(
     val permission: Boolean = false,
 )
 
-private const val UNTITLED = "Sans titre"
+private const val UNTITLED = "Untitled"
 
 private fun Agent.freeze(state: AgentState, at: Long) =
     copy(state = state, workedMs = elapsedMs(at), runningSince = null)

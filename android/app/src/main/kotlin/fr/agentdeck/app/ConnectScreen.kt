@@ -45,22 +45,22 @@ fun ConnectScreen(initialUrl: String, api: Api, onConnected: (Session) -> Unit) 
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Text("Agent Deck", style = MaterialTheme.typography.headlineMedium)
-        Text("Connecte le téléphone à ton PC.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text("Connect your phone to your computer.", color = MaterialTheme.colorScheme.onSurfaceVariant)
         OutlinedTextField(
             url, { url = it; error = null }, Modifier.fillMaxWidth(),
-            label = { Text("Adresse du PC") }, placeholder = { Text("192.168.1.20:8790") }, singleLine = true,
+            label = { Text("Computer address") }, placeholder = { Text("192.168.1.20:8790") }, singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
         )
         OutlinedTextField(
             code, { code = it; error = null }, Modifier.fillMaxWidth(),
-            label = { Text("Code d'accès") }, singleLine = true,
+            label = { Text("Access code") }, singleLine = true,
             visualTransformation = PasswordVisualTransformation(),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
         )
         error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
         Button(
             onClick = {
-                if (url.isBlank() || code.isBlank()) { error = "Remplis l'adresse et le code."; return@Button }
+                if (url.isBlank() || code.isBlank()) { error = "Enter the address and the code."; return@Button }
                 val session = Session(normalizeUrl(url), code.trim())
                 busy = true
                 scope.launch {
@@ -70,9 +70,9 @@ fun ConnectScreen(initialUrl: String, api: Api, onConnected: (Session) -> Unit) 
                     } catch (e: CancellationException) {
                         throw e
                     } catch (e: WrongCodeException) {
-                        error = "Code d'accès refusé."
+                        error = "Access code rejected."
                     } catch (e: Exception) {
-                        error = "PC injoignable. Vérifie l'adresse et que le serveur tourne."
+                        error = "Can't reach your computer. Check the address and that the server is running."
                     } finally {
                         busy = false
                     }
@@ -80,6 +80,6 @@ fun ConnectScreen(initialUrl: String, api: Api, onConnected: (Session) -> Unit) 
             },
             enabled = !busy,
             modifier = Modifier.fillMaxWidth().height(52.dp),
-        ) { Text(if (busy) "Connexion…" else "Se connecter") }
+        ) { Text(if (busy) "Connecting…" else "Connect") }
     }
 }

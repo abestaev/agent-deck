@@ -16,7 +16,7 @@ class Store(private val file: File, private val folders: Folders) {
     init {
         if (file.exists()) runCatching { DeckJson.decodeFromString<List<Tracked>>(file.readText()) }
             .getOrElse {
-                file.renameTo(File(file.path + ".illisible")); emptyList()
+                file.renameTo(File(file.path + ".corrupt")); emptyList()
             }.forEach { sessions[it.agent.id] = it }
     }
 

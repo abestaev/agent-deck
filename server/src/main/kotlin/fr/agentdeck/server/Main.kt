@@ -30,7 +30,7 @@ import kotlin.concurrent.fixedRateTimer
 
 fun main() {
     fun env(name: String, default: String) = System.getenv(name)?.takeIf { it.isNotBlank() } ?: default
-    val root = File(requireNotNull(System.getenv("AGENTDECK_ROOT")) { "AGENTDECK_ROOT manquant : dossier qui contient tes projets" })
+    val root = File(requireNotNull(System.getenv("AGENTDECK_ROOT")) { "AGENTDECK_ROOT is not set: it must point to the folder that contains your projects" })
     val data = File(env("AGENTDECK_DATA", "data")).absoluteFile
 
     val host = env("AGENTDECK_HOST", "127.0.0.1")
@@ -39,10 +39,10 @@ fun main() {
     val folders = Folders(root)
     val store = Store(File(data, "sessions.json"), folders)
     val token = loadToken(File(data, "token"))
-    val watcher = fixedRateTimer("processus", daemon = true, initialDelay = 5_000, period = 15_000) {
+    val watcher = fixedRateTimer("process-watch", daemon = true, initialDelay = 5_000, period = 15_000) {
         store.checkProcesses { pid -> ProcessHandle.of(pid).map { it.isAlive }.orElse(false) }
     }
-    println("agent-deck : http://$host:$port, dossiers de $root, code d'accès dans $data/token")
+    println("agent-deck: http://$host:$port, watching $root, access code in $data/token")
     embeddedServer(Netty, port = port, host = host) { deckModule(store, folders, root.name, token) }.start(wait = true)
     watcher.cancel()
 }
@@ -55,7 +55,7 @@ private fun loadToken(file: File): String {
         Files.createFile(file.toPath(), PosixFilePermissions.asFileAttribute(PosixFilePermissions.fromString("rw-------")))
         file.writeText((1..24).map { alphabet[random.nextInt(alphabet.length)] }.joinToString(""))
     }
-    return file.readText().trim().also { require(it.length >= 16) { "Code d'accès invalide dans $file" } }
+    return file.readText().trim().also { require(it.length >= 16) { "Invalid access code in $file" } }
 }
 
 fun Application.deckModule(
@@ -66,7 +66,7 @@ fun Application.deckModule(
     install(Authentication) {
         bearer {
             authenticate { given ->
-                if (MessageDigest.isEqual(given.token.toByteArray(), token.toByteArray())) UserIdPrincipal("moi") else null
+                if (MessageDigest.isEqual(given.token.toByteArray(), token.toByteArray())) UserIdPrincipal("owner") else null
             }
         }
     }

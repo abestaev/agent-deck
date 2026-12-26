@@ -26,8 +26,8 @@ def is_ours(handler):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Ajoute ou retire les hooks agent-deck dans les réglages de Claude Code.")
-    ap.add_argument("--remove", action="store_true", help="retirer les hooks")
+    ap = argparse.ArgumentParser(description="Add or remove the agent-deck hooks in Claude Code settings.")
+    ap.add_argument("--remove", action="store_true", help="remove the hooks")
     ap.add_argument("--settings", type=Path, default=Path.home() / ".claude/settings.json")
     opt = ap.parse_args()
 
@@ -64,7 +64,7 @@ def main():
     tmp = path.with_name(path.name + ".tmp")
     tmp.write_text(json.dumps(settings, indent=2, ensure_ascii=False) + "\n")
     os.replace(tmp, path)
-    print("Hooks retirés." if opt.remove else "Hooks installés. Ils valent pour les nouvelles sessions.")
+    print("Hooks removed." if opt.remove else "Hooks installed. They apply to new sessions.")
 
 
 if __name__ == "__main__":
