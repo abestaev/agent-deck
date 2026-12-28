@@ -2,15 +2,15 @@
 
 **See what every Claude Code agent is doing, right from your phone.**
 
-You launch a few prompts, some take an hour, and you lose track. Agent Deck puts all your sessions on one zoomable map: one tile per agent, sorted by folder, with a live timer. A glance tells you who is working, who needs you, and what just finished.
+You launch a few prompts, some take an hour, and you lose track. Agent Deck puts all your sessions on one full-screen mosaic: one tile per agent, sorted by folder, with a live timer. A glance tells you who is working, who needs you, and what just finished.
 
 ![Agent Deck: folder overview and zoomed-in view](docs/screenshot.png)
 
 ## Features
 
-- **One color per state.** Blue is working, yellow needs your answer, green is done and waiting to be opened, red stopped unexpectedly, white has been seen.
+- **Only what matters stands out.** Copper needs your answer, ivory is ready to open. Agents still working stay quiet in dark blue, a red tint means one stopped, and chats you have seen fade into the background.
 - **A timer that means something.** It measures the current prompt, not the age of the chat, and pauses while Claude waits for you.
-- **Your folders, nested.** Pinch or tap to zoom from all your projects down to a single repository.
+- **Your folders, nested.** Pinch or tap to go from all your projects down to a single repository, and the tiles grow to fill the screen.
 - **One tap to the chat.** Open any session in the Claude app, or start a new one in the folder you are looking at.
 - **Private by design.** Everything runs on your own computer. No account, no third-party server, no tracking.
 
@@ -45,7 +45,7 @@ python3 hook/install.py
 **3. Install the app** on a phone connected over USB.
 
 ```bash
-(cd android && ./gradlew installDebug)
+(cd android && ./gradlew installRelease)
 ```
 
 **4. Connect.** Enter your computer's address, such as `192.168.1.20:8790`, and the access code stored in `data/token`.
@@ -74,4 +74,5 @@ If you change the port or the data folder, set `AGENTDECK_URL` or `AGENTDECK_DAT
 
 - Sessions appear after their next prompt once the hooks are installed.
 - New chats open with the right GitHub repository for cloud sessions. To run on your computer, pick the folder in the Claude app.
+- The app uses the [Geist](https://github.com/vercel/geist-font) typeface, under the [SIL Open Font License](docs/licenses/Geist-OFL.txt).
 - Agent Deck is an independent project, not affiliated with Anthropic.
