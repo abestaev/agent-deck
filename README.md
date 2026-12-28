@@ -4,7 +4,7 @@
 
 You launch a few prompts, some take an hour, and you lose track. Agent Deck puts all your sessions on one full-screen mosaic: one tile per agent, sorted by folder, with a live timer. A glance tells you who is working, who needs you, and what just finished.
 
-![Agent Deck: folder overview and zoomed-in view](docs/screenshot.png)
+![Agent Deck: folder overview and zoomed-in view](docs/mosaic.png)
 
 ## Features
 
