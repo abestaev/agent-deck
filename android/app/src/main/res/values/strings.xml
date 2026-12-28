@@ -1,5 +1,7 @@
 <resources>
     <string name="app_name">Agent Deck</string>
-    <color name="ic_background">#111111</color>
-    <style name="Theme.AgentDeck" parent="android:Theme.Material.NoActionBar" />
+    <color name="ic_background">#12151B</color>
+    <style name="Theme.AgentDeck" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/ic_background</item>
+    </style>
 </resources>
